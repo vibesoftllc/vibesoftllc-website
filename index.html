@@ -120,6 +120,7 @@
       .about { padding: 2rem; }
       .about-meta { gap: 1.2rem; }
     }
+    @media (min-width: 700px) { .services.featured { grid-template-columns: repeat(2, 1fr); } }
     .see-all { margin: 1.5rem 0 0; font-size: 1.05rem; }
     .see-all a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-border); }
     .see-all a:hover { border-bottom-color: var(--accent); }
@@ -193,7 +194,7 @@
       </div>
 
       <p class="section-label">Our newest apps</p>
-      <div class="services">
+      <div class="services featured">
         <a class="service-card reveal" style="--tint:238,113,112" href="https://apps.apple.com/us/app/chainsketch-draw-guess/id6839616200">
           <div class="product-head">
             <img class="app-icon" src="assets/chainsketch-icon.png" alt="Chainsketch app icon" width="56" height="56" />
