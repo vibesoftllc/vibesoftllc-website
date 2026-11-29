@@ -42,11 +42,13 @@ As of that redesign, `assets/style.css` is the single shared stylesheet. Every r
 
 ## Products
 
-The "What we've built" grid on `index.html` uses `.badge` to mark status: `.badge-flagship` for CruiseSort, `.badge-soon` for anything still in App Store review. When an app is approved, swap its badge and wrap the `<h3>` in a link to its store page.
+**`more.html` is the one full list of apps** (decided 2026-11-28). Every live app gets a card in its "Available now" grid and every app in review a card in "Coming soon"; every app's in-app "More from Vibesoft" screen opens it with `?from=<slug>`, which hides that app's own card. Adding or launching an app means editing `more.html`, and nothing else is required.
 
-Links to `cruisesort.com` are deliberate SEO backlinks — keep them as plain followed links (no `rel="nofollow"`, no `target="_blank"`).
+`index.html` shows only a **featured set** under "Our newest apps" (2026-11-28: Chainsketch, Clipjar, Dogged, Dotmates), with longer descriptions and App Store badges, then a "See every app we've made →" link to `more.html`. It used to carry every app in a second grid, and the two drifted: Chainsketch was live on the App Store but on neither page, and Clipjar was missing from the home grid. Change the featured set on purpose; don't let it grow back into a full list. An app that also ships on Android but isn't on Google Play yet says "Android soon" in its `more.html` tag (and in its home-page text, if featured); swap that for a Google Play link once it's live.
 
-Nag went live 2026-08-05: its card links to `nag.html` (which carries the store link), badge `.badge-flagship` with the text "On the App Store". New product pages should copy `nag.html`'s pattern: badge + QR download row, campaign-tokened store links, Smart App Banner, self-hosted assets.
+Links to `cruisesort.com` are deliberate SEO backlinks: keep them as plain followed links (no `rel="nofollow"`, no `target="_blank"`). Since the home grid was cut, the CruiseSort card on `more.html` carries that link.
+
+Nag went live 2026-08-05 and has its own product page, `nag.html`; its `more.html` card links there rather than straight to the App Store, so the page stays reachable. New product pages should copy `nag.html`'s pattern: badge + QR download row, campaign-tokened store links, Smart App Banner, self-hosted assets.
 
 Every page's footer carries a **More from Vibesoft** list: every live app as a
 link (a per-app privacy page omits its own app), then apps not yet released as
