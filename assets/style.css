@@ -351,9 +351,10 @@ a.service-card:hover {
 }
 
 /* .app-card (more.html) -- same tint-wash/border/hover-color language as
-   .service-card above, but its own layout lives in more.html itself. Every
-   .app-card is always a real <a> (the "soon" ones included, since 2026-11-21),
-   so there's no div/anchor split to make here. */
+   .service-card above, but its own layout lives in more.html itself. The
+   "soon" cards are a real <a>; since 2026-11-29 the live ones are a <div>
+   holding one link per store, with the name's link stretched over the card
+   (see more.html's own <style>), so hover and click behave the same. */
 .app-card {
   --tint: 37,99,235;
   position: relative;

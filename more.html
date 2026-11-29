@@ -60,6 +60,50 @@
       align-items: flex-start;
       padding: 1.4rem;
     }
+
+    /* A live card is a <div>, not an <a>: it carries one link per store, and
+       links can't nest. The name's link is stretched over the whole card
+       (::after, inset 0) so clicking anywhere still opens the app's main
+       page; the store pills sit above it on z-index 1 and take their own
+       clicks. Platforms are shown only as store links that exist -- a store
+       that isn't live yet is a plain "soon" tag, never a link to a 404. */
+    .app-card .card-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    .app-card .card-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+    .app-card:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .app-card .card-link:focus { outline: none; }
+    .store-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+    .store-link {
+      position: relative;
+      z-index: 1;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-glow);
+      transition: border-color 0.2s;
+    }
+    .store-link:hover,
+    .store-link:focus-visible { border-color: var(--accent); }
   </style>
   <script>
     // Runs before first paint so the stored theme does not flash.
@@ -111,66 +155,66 @@
 
       <p class="section-label">Available now</p>
       <div class="app-grid" id="live-grid">
-        <a class="app-card reveal" style="--tint:78,129,239" data-slug="cruisesort" href="https://cruisesort.com">
+        <div class="app-card reveal" style="--tint:78,129,239" data-slug="cruisesort">
           <img class="app-icon" src="assets/cruisesort-icon.png" alt="" />
-          <div><h3>CruiseSort</h3><p>Compare cruise deals across lines and dates.</p><span class="tag">Web</span></div>
-        </a>
-        <a class="app-card reveal" style="--tint:241,118,108" data-slug="nag" href="nag.html">
+          <div><h3><a class="card-link" href="https://cruisesort.com">CruiseSort</a></h3><p>Compare cruise deals across lines and dates.</p><div class="store-links"><a class="store-link" href="https://cruisesort.com">Website</a></div></div>
+        </div>
+        <div class="app-card reveal" style="--tint:241,118,108" data-slug="nag">
           <img class="app-icon" src="assets/nag-icon.png" alt="" />
-          <div><h3>Nag</h3><p>To-do list &amp; reminders that actually follow up.</p><span class="tag">iOS · Mac</span></div>
-        </a>
-        <a class="app-card reveal" style="--tint:128,92,170" data-slug="deja" href="https://apps.apple.com/us/app/deja-photo-storage-cleaner/id6799176200">
+          <div><h3><a class="card-link" href="nag.html">Nag</a></h3><p>To-do list &amp; reminders that actually follow up.</p><div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/nag-reminders/id6792002234">App Store</a><a class="store-link" href="https://apps.apple.com/us/app/nag-reminders/id6792002234?platform=mac">Mac App Store</a></div></div>
+        </div>
+        <div class="app-card reveal" style="--tint:128,92,170" data-slug="deja">
           <img class="app-icon" src="assets/deja-icon.png" alt="" />
-          <div><h3>Deja</h3><p>Find and clear duplicate &amp; similar photos.</p><span class="tag">iOS · Mac</span></div>
-        </a>
-        <a class="app-card reveal" style="--tint:41,65,84" data-slug="clearbid" href="https://apps.apple.com/us/app/clearbid-contractor-quotes/id6799534619">
+          <div><h3><a class="card-link" href="https://apps.apple.com/us/app/deja-photo-storage-cleaner/id6799176200">Deja</a></h3><p>Find and clear duplicate &amp; similar photos.</p><div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/deja-photo-storage-cleaner/id6799176200">App Store</a><a class="store-link" href="https://apps.apple.com/us/app/deja-photo-storage-cleaner/id6799176200?platform=mac">Mac App Store</a></div></div>
+        </div>
+        <div class="app-card reveal" style="--tint:41,65,84" data-slug="clearbid">
           <img class="app-icon" src="assets/clearbid-icon.png" alt="" />
-          <div><h3>ClearBid</h3><p>Build clean, professional contractor quotes.</p><span class="tag">iOS</span></div>
-        </a>
-        <a class="app-card reveal" style="--tint:19,93,65" data-slug="fullpay" href="https://apps.apple.com/us/app/fullpay-video-poker-trainer/id6792873151">
+          <div><h3><a class="card-link" href="https://apps.apple.com/us/app/clearbid-contractor-quotes/id6799534619">ClearBid</a></h3><p>Build clean, professional contractor quotes.</p><div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/clearbid-contractor-quotes/id6799534619">App Store</a></div></div>
+        </div>
+        <div class="app-card reveal" style="--tint:19,93,65" data-slug="fullpay">
           <img class="app-icon" src="assets/fullpay-icon.png" alt="" />
-          <div><h3>FullPay</h3><p>Video poker trainer for full-pay strategy.</p><span class="tag">iOS</span></div>
-        </a>
-        <a class="app-card reveal" style="--tint:43,116,90" data-slug="deedbox" href="https://apps.apple.com/us/app/deedbox-rental-property-tax/id6801331272">
+          <div><h3><a class="card-link" href="https://apps.apple.com/us/app/fullpay-video-poker-trainer/id6792873151">FullPay</a></h3><p>Video poker trainer for full-pay strategy.</p><div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/fullpay-video-poker-trainer/id6792873151">App Store</a></div></div>
+        </div>
+        <div class="app-card reveal" style="--tint:43,116,90" data-slug="deedbox">
           <img class="app-icon" src="assets/deedbox-icon.png" alt="" />
-          <div><h3>Deedbox</h3><p>Rental property records, organized for tax time.</p><span class="tag">iOS · Mac</span></div>
-        </a>
-        <a class="app-card reveal" style="--tint:68,69,106" data-slug="roombyroom" href="https://apps.apple.com/us/app/room-by-room-home-inventory/id6801625722">
+          <div><h3><a class="card-link" href="https://apps.apple.com/us/app/deedbox-rental-property-tax/id6801331272">Deedbox</a></h3><p>Rental property records, organized for tax time.</p><div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/deedbox-rental-property-tax/id6801331272">App Store</a><a class="store-link" href="https://apps.apple.com/us/app/deedbox-rental-property-tax/id6801331272?platform=mac">Mac App Store</a></div></div>
+        </div>
+        <div class="app-card reveal" style="--tint:68,69,106" data-slug="roombyroom">
           <img class="app-icon" src="assets/roombyroom-icon.png" alt="" />
-          <div><h3>Room by Room</h3><p>A home inventory for insurance, done by room.</p><span class="tag">iOS</span></div>
-        </a>
-        <a class="app-card reveal" style="--tint:58,105,200" data-slug="manila" href="https://apps.apple.com/us/app/manila-offline-pdf-editor/id6806659685">
+          <div><h3><a class="card-link" href="https://apps.apple.com/us/app/room-by-room-home-inventory/id6801625722">Room by Room</a></h3><p>A home inventory for insurance, done by room.</p><div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/room-by-room-home-inventory/id6801625722">App Store</a><a class="store-link" href="https://apps.apple.com/us/app/room-by-room-home-inventory/id6801625722?platform=mac">Mac App Store</a><span class="tag">Android soon</span></div></div>
+        </div>
+        <div class="app-card reveal" style="--tint:58,105,200" data-slug="manila">
           <img class="app-icon" src="assets/manila-icon.png" alt="" />
-          <div><h3>Manila</h3><p>Offline PDF editor &mdash; merge, sign, convert.</p><span class="tag">iOS</span></div>
-        </a>
-        <a class="app-card reveal" style="--tint:68,143,100" data-slug="mileclaim" href="https://apps.apple.com/us/app/mileclaim/id6798314526">
+          <div><h3><a class="card-link" href="https://apps.apple.com/us/app/manila-offline-pdf-editor/id6806659685">Manila</a></h3><p>Offline PDF editor &mdash; merge, sign, convert.</p><div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/manila-offline-pdf-editor/id6806659685">App Store</a></div></div>
+        </div>
+        <div class="app-card reveal" style="--tint:68,143,100" data-slug="mileclaim">
           <img class="app-icon" src="assets/mileclaim-icon.png" alt="" />
-          <div><h3>MileClaim</h3><p>A mileage log built for tax deductions.</p><span class="tag">iOS</span></div>
-        </a>
-        <a class="app-card reveal" style="--tint:168,85,247" data-slug="dotmates" href="https://apps.apple.com/us/app/dotmates/id6806671681">
+          <div><h3><a class="card-link" href="https://apps.apple.com/us/app/mileclaim/id6798314526">MileClaim</a></h3><p>A mileage log built for tax deductions.</p><div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/mileclaim/id6798314526">App Store</a></div></div>
+        </div>
+        <div class="app-card reveal" style="--tint:168,85,247" data-slug="dotmates">
           <img class="app-icon" src="assets/dotmates-icon.png" alt="" />
-          <div><h3>Dotmates</h3><p>A calm drag-and-drop puzzle game.</p><span class="tag">iOS · Android soon</span></div>
-        </a>
-        <a class="app-card reveal" style="--tint:29,158,121" data-slug="goback" href="https://apps.apple.com/us/app/id6828231825">
+          <div><h3><a class="card-link" href="https://apps.apple.com/us/app/dotmates/id6806671681">Dotmates</a></h3><p>A calm drag-and-drop puzzle game.</p><div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/dotmates/id6806671681">App Store</a><span class="tag">Android soon</span></div></div>
+        </div>
+        <div class="app-card reveal" style="--tint:29,158,121" data-slug="goback">
           <img class="app-icon" src="assets/goback-icon.png" alt="" />
-          <div><h3>Go Back?</h3><p>A restaurant journal for places worth a return.</p><span class="tag">iOS</span></div>
-        </a>
-        <a class="app-card reveal" style="--tint:69,86,94" data-slug="shipoclock" href="https://apps.apple.com/us/app/ship-oclock/id6836511767">
+          <div><h3><a class="card-link" href="https://apps.apple.com/us/app/id6828231825">Go Back?</a></h3><p>A restaurant journal for places worth a return.</p><div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/id6828231825">App Store</a></div></div>
+        </div>
+        <div class="app-card reveal" style="--tint:69,86,94" data-slug="shipoclock">
           <img class="app-icon" src="assets/shipoclock-icon.png" alt="" />
-          <div><h3>Ship O'Clock</h3><p>Cruise trip planning &amp; all-aboard countdowns.</p><span class="tag">iOS</span></div>
-        </a>
-        <a class="app-card reveal" style="--tint:207,94,69" data-slug="dogged" href="https://apps.apple.com/us/app/dogged/id6837374667">
+          <div><h3><a class="card-link" href="https://apps.apple.com/us/app/ship-oclock/id6836511767">Ship O'Clock</a></h3><p>Cruise trip planning &amp; all-aboard countdowns.</p><div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/ship-oclock/id6836511767">App Store</a></div></div>
+        </div>
+        <div class="app-card reveal" style="--tint:207,94,69" data-slug="dogged">
           <img class="app-icon" src="assets/dogged-icon.png" alt="" />
-          <div><h3>Dogged</h3><p>The habit tracker that won't let it slide.</p><span class="tag">iOS</span></div>
-        </a>
-        <a class="app-card reveal" style="--tint:84,125,91" data-slug="clipjar" href="https://apps.apple.com/us/app/clipjar-recipe-book/id6837559460">
+          <div><h3><a class="card-link" href="https://apps.apple.com/us/app/dogged/id6837374667">Dogged</a></h3><p>The habit tracker that won't let it slide.</p><div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/dogged/id6837374667">App Store</a></div></div>
+        </div>
+        <div class="app-card reveal" style="--tint:84,125,91" data-slug="clipjar">
           <img class="app-icon" src="assets/clipjar-icon.png" alt="" />
-          <div><h3>Clipjar</h3><p>Every loose recipe, preserved.</p><span class="tag">iOS · Mac</span></div>
-        </a>
-        <a class="app-card reveal" style="--tint:238,113,112" data-slug="chainsketch" href="https://apps.apple.com/us/app/chainsketch-draw-guess/id6839616200">
+          <div><h3><a class="card-link" href="https://apps.apple.com/us/app/clipjar-recipe-book/id6837559460">Clipjar</a></h3><p>Every loose recipe, preserved.</p><div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/clipjar-recipe-book/id6837559460">App Store</a><a class="store-link" href="https://apps.apple.com/us/app/clipjar-recipe-book/id6837559460?platform=mac">Mac App Store</a></div></div>
+        </div>
+        <div class="app-card reveal" style="--tint:238,113,112" data-slug="chainsketch">
           <img class="app-icon" src="assets/chainsketch-icon.png" alt="" />
-          <div><h3>Chainsketch</h3><p>A draw-and-guess party game for friends nearby.</p><span class="tag">iOS · Android soon</span></div>
-        </a>
+          <div><h3><a class="card-link" href="https://apps.apple.com/us/app/chainsketch-draw-guess/id6839616200">Chainsketch</a></h3><p>A draw-and-guess party game for friends nearby.</p><div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/chainsketch-draw-guess/id6839616200">App Store</a><span class="tag">Android soon</span></div></div>
+        </div>
       </div>
 
       <p class="section-label">Coming soon</p>
