@@ -1,0 +1,22 @@
+# GitHub Pages builds this site with Jekyll (legacy build, branch main, /).
+# Only pages with front matter are processed -- index.html and more.html,
+# whose app cards come from _data/apps.yml. Every other file is copied as is.
+
+# Jekyll skips dot-folders; Clipjar's universal links need this one served.
+include:
+  - .well-known
+
+# Setting exclude replaces Jekyll's defaults, so they are listed too.
+# CLAUDE.md is internal notes and was publicly served before this config.
+exclude:
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .claude
+  - .gitignore
+  - node_modules
+
+# No theme: the github-pages gem otherwise adds jekyll-theme-primer, which
+# publishes an unused assets/css/style.css.
+theme: null

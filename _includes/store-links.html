@@ -1,0 +1,13 @@
+{%- comment -%}
+  The badge row for one app: the stores' own artwork, one link per store
+  that has a live listing. A store not live yet is a plain "soon" label,
+  never a link. include.soon_class is the label's class on the calling page.
+{%- endcomment -%}
+{%- assign app = include.app -%}
+<div class="store-links">
+{%- if app.website %}<a class="store-link text" href="{{ app.website }}">Website</a>{% endif -%}
+{%- if app.app_store %}<a class="store-link" href="{{ app.app_store }}"><img src="assets/app-store-badge.svg" alt="Download {{ app.name }} on the App Store" height="40" /></a>{% endif -%}
+{%- if app.mac %}<a class="store-link" href="{{ app.app_store }}?platform=mac"><img src="assets/mac-app-store-badge.svg" alt="Download {{ app.name }} on the Mac App Store" height="40" /></a>{% endif -%}
+{%- if app.play %}<a class="store-link" href="{{ app.play }}"><img src="assets/google-play-badge.png" alt="Get {{ app.name }} on Google Play" height="40" /></a>
+{%- elsif app.android == "soon" %}<span class="{{ include.soon_class }}">Android soon</span>{% endif -%}
+</div>

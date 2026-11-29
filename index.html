@@ -1,3 +1,6 @@
+---
+# Built by Jekyll from _data/apps.yml -- edit apps there, not here.
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -215,42 +218,14 @@
 
       <p class="section-label">Our newest apps</p>
       <div class="services featured">
-        <div class="service-card reveal" style="--tint:238,113,112">
-          <div class="product-head">
-            <img class="app-icon" src="assets/chainsketch-icon.png" alt="Chainsketch app icon" width="56" height="56" />
-          </div>
-          <h3><a class="card-link" href="https://apps.apple.com/us/app/chainsketch-draw-guess/id6839616200">Chainsketch</a></h3>
-          <p>A draw-and-guess party game for everyone in the room. You draw a secret prompt, the next player guesses it from your drawing alone, the next draws their guess &mdash; then the whole group watches the chain unravel together. Plays over Bluetooth and Wi-Fi with no internet, no server and no account. Free to join; only the host buys it, once &mdash; no subscription.</p>
-          <div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/chainsketch-draw-guess/id6839616200"><img src="assets/app-store-badge.svg" alt="Download Chainsketch on the App Store" height="40" /></a><span class="badge badge-soon">Android soon</span></div>
-        </div>
-        <div class="service-card reveal" style="--tint:84,125,91">
-          <div class="product-head">
-            <img class="app-icon" src="assets/clipjar-icon.png" alt="Clipjar app icon" width="56" height="56" />
-          </div>
-          <h3><a class="card-link" href="https://apps.apple.com/us/app/clipjar-recipe-book/id6837559460">Clipjar</a></h3>
-          <p>Every loose recipe, preserved. Share a page from Safari, paste a link or photograph an index card, and Clipjar turns it into a clean card you can cook from, filed by course and credited to its source. Scale servings in real fractions, plan the week and get one combined shopping list. No account and no Clipjar server; it syncs through your own iCloud. Free for 15 recipes, then one purchase for iPhone, iPad and Mac &mdash; no subscription.</p>
-          <div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/clipjar-recipe-book/id6837559460"><img src="assets/app-store-badge.svg" alt="Download Clipjar on the App Store" height="40" /></a><a class="store-link" href="https://apps.apple.com/us/app/clipjar-recipe-book/id6837559460?platform=mac"><img src="assets/mac-app-store-badge.svg" alt="Download Clipjar on the Mac App Store" height="40" /></a></div>
-        </div>
-        <div class="service-card reveal" style="--tint:207,94,69">
-          <div class="product-head">
-            <img class="app-icon" src="assets/dogged-icon.png" alt="Dogged app icon" width="56" height="56" />
-          </div>
-          <h3><a class="card-link" href="https://apps.apple.com/us/app/dogged/id6837374667">Dogged</a></h3>
-          <p>The habit tracker that won&rsquo;t let it slide. Instead of one reminder at 9am, Dogged follows up through the day &mdash; faster as the day runs out, one last call before bed &mdash; then lets go at midnight. Share a habit with a partner or the whole house and keep one streak together. A one-time purchase, not a subscription.</p>
-          <div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/dogged/id6837374667"><img src="assets/app-store-badge.svg" alt="Download Dogged on the App Store" height="40" /></a></div>
-        </div>
-        <div class="service-card reveal" style="--tint:168,85,247">
-          <div class="product-head">
-            <img class="app-icon" src="assets/dotmates-icon.png" alt="Dotmates app icon" width="56" height="56" />
-          </div>
-          <h3><a class="card-link" href="https://apps.apple.com/us/app/dotmates/id6806671681">Dotmates</a></h3>
-          <p>A calm logic puzzle. Drag dots together: same-colored dots that touch bind into a cluster and move as one &mdash; but the moment a cluster forms, that color&rsquo;s loose dots freeze, so the order you bind them in is the puzzle. 150 levels, each verified solvable, with par proven by exhaustive search. No timers, no ads, and nothing collected.</p>
-          <div class="store-links"><a class="store-link" href="https://apps.apple.com/us/app/dotmates/id6806671681"><img src="assets/app-store-badge.svg" alt="Download Dotmates on the App Store" height="40" /></a><span class="badge badge-soon">Android soon</span></div>
-        </div>
+{%- assign featured = site.data.apps | where_exp: "a", "a.featured" | sort: "featured" -%}
+{%- for app in featured %}
+{% include featured-card.html app=app %}
+{%- endfor %}
       </div>
       <p class="see-all reveal"><a href="more.html">See every app we&rsquo;ve made &rarr;</a></p>
 
-            <p class="apple-legal">Apple, the Apple logo, App Store and Mac App Store are trademarks of Apple Inc., registered in the U.S. and other countries. Promotional artwork is provided by Apple as an accommodation only; Apple assumes no responsibility for its use and makes no representation regarding its accuracy or performance.</p>
+            {% include store-legal.html %}
 <div class="about">
         <h2>About Vibesoft LLC</h2>
         <p>Vibesoft LLC is a software company focused on developing thoughtful, well-crafted applications. We work closely with clients to understand their goals and deliver solutions that are both functional and elegant.</p>

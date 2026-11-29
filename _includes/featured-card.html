@@ -1,0 +1,11 @@
+{%- comment -%} One featured card on the home page. {%- endcomment -%}
+{%- assign app = include.app -%}
+{%- assign link = app.link | default: app.app_store | default: app.website -%}
+        <div class="service-card reveal" style="--tint:{{ app.tint }}">
+          <div class="product-head">
+            <img class="app-icon" src="assets/{{ app.slug }}-icon.png" alt="{{ app.name }} app icon" width="56" height="56" />
+          </div>
+          <h3><a class="card-link" href="{{ link }}">{{ app.name }}</a></h3>
+          <p>{{ app.description }}</p>
+          {% include store-links.html app=app soon_class="badge badge-soon" %}
+        </div>

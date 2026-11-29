@@ -1,0 +1,154 @@
+# The one list of Vibesoft apps. more.html and the home page's featured
+# cards are built from it by GitHub Pages (Jekyll) on every push.
+#
+# Order here is the order on more.html. Fields:
+#   slug       matches ?from=<slug> from the apps' own "More from Vibesoft"
+#              button, and the icon at assets/<slug>-icon.png
+#   tint       card colour, "r,g,b"
+#   tagline    one line, on more.html (HTML allowed: &amp; &mdash;)
+#   link       where clicking the card goes, if not app_store/website
+#              (Nag: its own product page; review apps: their privacy page)
+#   status     live | review   (review = "Coming soon" grid, no store badges)
+#   app_store  App Store URL -> App Store badge
+#   mac        true -> Mac App Store badge (same URL + ?platform=mac)
+#   play       Google Play URL -> Google Play badge. Set it only once the
+#              listing is live; until then use  android: soon
+#   website    a web product's URL -> "Website" pill instead of badges
+#   featured   1-4 -> shown on the home page in that order, with
+#   description  the longer home-page text
+
+- slug: cruisesort
+  name: "CruiseSort"
+  tint: "78,129,239"
+  tagline: "Compare cruise deals across lines and dates."
+  status: "live"
+  website: "https://cruisesort.com"
+
+- slug: nag
+  name: "Nag"
+  tint: "241,118,108"
+  tagline: "To-do list &amp; reminders that actually follow up."
+  link: "nag.html"
+  status: "live"
+  app_store: "https://apps.apple.com/us/app/nag-reminders/id6792002234"
+  mac: true
+
+- slug: deja
+  name: "Deja"
+  tint: "128,92,170"
+  tagline: "Find and clear duplicate &amp; similar photos."
+  status: "live"
+  app_store: "https://apps.apple.com/us/app/deja-photo-storage-cleaner/id6799176200"
+  mac: true
+
+- slug: clearbid
+  name: "ClearBid"
+  tint: "41,65,84"
+  tagline: "Build clean, professional contractor quotes."
+  status: "live"
+  app_store: "https://apps.apple.com/us/app/clearbid-contractor-quotes/id6799534619"
+
+- slug: fullpay
+  name: "FullPay"
+  tint: "19,93,65"
+  tagline: "Video poker trainer for full-pay strategy."
+  status: "live"
+  app_store: "https://apps.apple.com/us/app/fullpay-video-poker-trainer/id6792873151"
+
+- slug: deedbox
+  name: "Deedbox"
+  tint: "43,116,90"
+  tagline: "Rental property records, organized for tax time."
+  status: "live"
+  app_store: "https://apps.apple.com/us/app/deedbox-rental-property-tax/id6801331272"
+  mac: true
+
+- slug: roombyroom
+  name: "Room by Room"
+  tint: "68,69,106"
+  tagline: "A home inventory for insurance, done by room."
+  status: "live"
+  app_store: "https://apps.apple.com/us/app/room-by-room-home-inventory/id6801625722"
+  mac: true
+  android: "soon"
+
+- slug: manila
+  name: "Manila"
+  tint: "58,105,200"
+  tagline: "Offline PDF editor &mdash; merge, sign, convert."
+  status: "live"
+  app_store: "https://apps.apple.com/us/app/manila-offline-pdf-editor/id6806659685"
+
+- slug: mileclaim
+  name: "MileClaim"
+  tint: "68,143,100"
+  tagline: "A mileage log built for tax deductions."
+  status: "live"
+  app_store: "https://apps.apple.com/us/app/mileclaim/id6798314526"
+
+- slug: dotmates
+  name: "Dotmates"
+  tint: "168,85,247"
+  tagline: "A calm drag-and-drop puzzle game."
+  status: "live"
+  app_store: "https://apps.apple.com/us/app/dotmates/id6806671681"
+  android: "soon"
+  featured: 4
+  description: "A calm logic puzzle. Drag dots together: same-colored dots that touch bind into a cluster and move as one &mdash; but the moment a cluster forms, that color&rsquo;s loose dots freeze, so the order you bind them in is the puzzle. 150 levels, each verified solvable, with par proven by exhaustive search. No timers, no ads, and nothing collected."
+
+- slug: goback
+  name: "Go Back?"
+  tint: "29,158,121"
+  tagline: "A restaurant journal for places worth a return."
+  status: "live"
+  app_store: "https://apps.apple.com/us/app/id6828231825"
+
+- slug: shipoclock
+  name: "Ship O'Clock"
+  tint: "69,86,94"
+  tagline: "Cruise trip planning &amp; all-aboard countdowns."
+  status: "live"
+  app_store: "https://apps.apple.com/us/app/ship-oclock/id6836511767"
+
+- slug: dogged
+  name: "Dogged"
+  tint: "207,94,69"
+  tagline: "The habit tracker that won't let it slide."
+  status: "live"
+  app_store: "https://apps.apple.com/us/app/dogged/id6837374667"
+  featured: 3
+  description: "The habit tracker that won&rsquo;t let it slide. Instead of one reminder at 9am, Dogged follows up through the day &mdash; faster as the day runs out, one last call before bed &mdash; then lets go at midnight. Share a habit with a partner or the whole house and keep one streak together. A one-time purchase, not a subscription."
+
+- slug: clipjar
+  name: "Clipjar"
+  tint: "84,125,91"
+  tagline: "Every loose recipe, preserved."
+  status: "live"
+  app_store: "https://apps.apple.com/us/app/clipjar-recipe-book/id6837559460"
+  mac: true
+  featured: 2
+  description: "Every loose recipe, preserved. Share a page from Safari, paste a link or photograph an index card, and Clipjar turns it into a clean card you can cook from, filed by course and credited to its source. Scale servings in real fractions, plan the week and get one combined shopping list. No account and no Clipjar server; it syncs through your own iCloud. Free for 15 recipes, then one purchase for iPhone, iPad and Mac &mdash; no subscription."
+
+- slug: chainsketch
+  name: "Chainsketch"
+  tint: "238,113,112"
+  tagline: "A draw-and-guess party game for friends nearby."
+  status: "live"
+  app_store: "https://apps.apple.com/us/app/chainsketch-draw-guess/id6839616200"
+  android: "soon"
+  featured: 1
+  description: "A draw-and-guess party game for everyone in the room. You draw a secret prompt, the next player guesses it from your drawing alone, the next draws their guess &mdash; then the whole group watches the chain unravel together. Plays over Bluetooth and Wi-Fi with no internet, no server and no account. Free to join; only the host buys it, once &mdash; no subscription."
+
+- slug: huntadvisor
+  name: "Hunt Advisor"
+  tint: "176,136,62"
+  tagline: "A field advisor for metal detecting."
+  link: "privacy-huntadvisor.html"
+  status: "review"
+
+- slug: anchorlight
+  name: "Anchorlight"
+  tint: "61,67,115"
+  tagline: "See every device on your network, and what's open."
+  link: "privacy-anchorlight.html"
+  status: "review"

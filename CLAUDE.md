@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Marketing/landing site for Vibesoft LLC, an app development company. Static HTML deployed via GitHub Pages at `vibesoftllc.com`. No build step, no dependencies, no JavaScript.
+Marketing/landing site for Vibesoft LLC, an app development company. Static HTML deployed via GitHub Pages at `vibesoftllc.com`. Since 2026-11-29 GitHub Pages builds it with **Jekyll**, but only so the app cards come from one data file (see Products) — visitors still get plain HTML, and the only JavaScript is the theme toggle, the scroll reveal and `more.html`'s `?from=` filter.
 
 ## Structure
 
@@ -42,20 +42,31 @@ As of that redesign, `assets/style.css` is the single shared stylesheet. Every r
 
 ## Products
 
-**`more.html` is the one full list of apps** (decided 2026-11-28). Every live app gets a card in its "Available now" grid and every app in review a card in "Coming soon"; every app's in-app "More from Vibesoft" screen opens it with `?from=<slug>`, which hides that app's own card. Adding or launching an app means editing `more.html`, and nothing else is required.
+**`_data/apps.yml` is the one list of apps** (2026-11-29). GitHub Pages (legacy build, branch `main`, `/`) runs Jekyll on every push and builds the app cards on `more.html` and the home page's featured cards from it. To add an app, launch one, change a link, put an Android app on Google Play, or change what the home page features, **edit `apps.yml` and nothing else**. The field reference is at the top of that file. The markup lives in `_includes/`:
 
-`index.html` shows only a **featured set** under "Our newest apps" (2026-11-28: Chainsketch, Clipjar, Dogged, Dotmates), with longer descriptions and App Store badges, then a "See every app we've made →" link to `more.html`. It used to carry every app in a second grid, and the two drifted: Chainsketch was live on the App Store but on neither page, and Clipjar was missing from the home grid. Change the featured set on purpose; don't let it grow back into a full list. Each live card on `more.html` shows its platforms as the **stores' official badges**, not platform words (2026-11-29): `assets/app-store-badge.svg`, `assets/mac-app-store-badge.svg` (same URL plus `?platform=mac`) for apps also on the Mac, and `assets/google-play-badge.png` for Android apps once live (Google's badge with its transparent padding trimmed, so at 40px it matches Apple's). All three are self-hosted, from Apple's marketing guidelines page and Google's badge page. A web product (CruiseSort) gets a "Website" text pill. The home page's featured cards use the same badge row (cards are `<div>`s with a stretched name link, styled in `index.html`'s own `<style>`); their descriptions no longer name platforms or say "View on the App Store" — the badges say it. Any page showing Apple badges carries the `.apple-legal` trademark line; add Google's ("Google Play and the Google Play logo are trademarks of Google LLC.") the first time a Play badge goes up. The card is a `<div>` whose name link is stretched over it, because the pills are links and links cannot nest. An app that also ships on Android but isn't on Google Play yet carries a plain "Android soon" tag (on the home page, a `badge badge-soon` in the badge row) — never a Play link before the listing is live, since it would 404. Once it's live, replace the tag with `<a class="store-link" href="https://play.google.com/store/apps/details?id=<package>"><img src="assets/google-play-badge.png" alt="Get <App> on Google Play" height="40" /></a>`.
+- `app-card.html` — a `more.html` card. Live apps (`status: live`) go in "Available now": a `<div>` whose name link is stretched over the card (links can't nest, and the badges are links). Apps in review (`status: review`) go in "Coming soon" as one link to their privacy page.
+- `featured-card.html` — a home-page card, for apps with `featured: 1`–`4` (shown in that order) and a longer `description`. Change the featured set on purpose; the home page used to carry every app and drifted from `more.html` (Chainsketch was live but on neither page).
+- `store-links.html` — the badge row both use: the stores' **official badges**, self-hosted (`assets/app-store-badge.svg`, `assets/mac-app-store-badge.svg` for `mac: true` — same URL plus `?platform=mac`, `assets/google-play-badge.png` for `play:` — Google's badge with its transparent padding trimmed so at 40px it matches Apple's). A web product gets a "Website" pill. An Android app not yet on Google Play is `android: soon`, a plain label — never a `play:` link before the listing is live, since it would 404.
+- `store-legal.html` — the trademark line. Apple's always; Google's is added automatically once any app has `play:`.
 
-Links to `cruisesort.com` are deliberate SEO backlinks: keep them as plain followed links (no `rel="nofollow"`, no `target="_blank"`). Since the home grid was cut, the CruiseSort card on `more.html` carries that link.
+Every app's in-app "More from Vibesoft" screen opens `more.html?from=<slug>`, which hides that app's own card — so the `slug` must match what the app sends.
 
-Nag went live 2026-08-05 and has its own product page, `nag.html`; its `more.html` card links there rather than straight to the App Store, so the page stays reachable. New product pages should copy `nag.html`'s pattern: badge + QR download row, campaign-tokened store links, Smart App Banner, self-hosted assets.
+Only `index.html` and `more.html` have front matter, so only they are processed; every other file is copied byte for byte. `_config.yml` includes `.well-known` (Jekyll skips dot-folders, and Clipjar's universal links need `apple-app-site-association` served — the reason the site used to carry `.nojekyll`), sets `theme: null` (the default theme would publish an unused `assets/css/style.css`), and excludes `CLAUDE.md` (internal notes, publicly served until this change).
 
-Every page's footer carries a **More from Vibesoft** list: every live app as a
-link (a per-app privacy page omits its own app), then apps not yet released as
-plain text — `<li class="soon">Name &mdash; tagline (coming soon)</li>`, styled
-by `.footer-more .soon`, never a link, since an unreleased store page reads "not
-available". When an app goes live, turn its `soon` item into a link on every
-page and swap its home-page badge, in the same commit.
+**Preview locally** before pushing — a Liquid error fails the GitHub build, and Pages then keeps serving the previous version:
+
+```bash
+bundle install          # once; gems go to vendor/bundle (gitignored)
+RUBYOPT="-r$PWD/_tools/ruby4-shim.rb" bundle exec jekyll serve   # http://127.0.0.1:4000
+```
+
+The `Gemfile` pins the `github-pages` gem, i.e. the exact Jekyll 3.9 / Liquid 4.0.3 that Pages runs. `_tools/ruby4-shim.rb` is needed only because this Mac's Ruby is newer than Liquid 4.0.3 supports (it calls `tainted?`, removed in Ruby 3.2); GitHub's build never loads it. When changing the templates, check the built `_site/index.html` and `_site/more.html` against the live pages.
+
+Links to `cruisesort.com` are deliberate SEO backlinks: keep them as plain followed links (no `rel="nofollow"`, no `target="_blank"`). The CruiseSort card on `more.html` carries that link.
+
+Nag went live 2026-08-05 and has its own product page, `nag.html`; its card links there (`link: nag.html`) rather than straight to the App Store, so the page stays reachable. New product pages should copy `nag.html`'s pattern: badge + QR download row, campaign-tokened store links, Smart App Banner, self-hosted assets. Product pages are not built from `apps.yml` — a store link on one is a second copy to update.
+
+Every page's footer has a **More from Vibesoft** block that is just one link, "See every app we've made →", to `more.html`. It used to list every app on every page; that list is gone, so launching an app touches no footer.
 
 ## Theming
 
@@ -162,11 +173,11 @@ Two content conventions are deliberate and should be preserved:
 
 ## Development
 
-Open any `.html` file directly in a browser. No server, build tool, or install.
+Most pages still open directly in a browser. `index.html` and `more.html` contain Liquid tags and only look right built: preview with `bundle exec jekyll serve` (see Products for the one-time setup and the Ruby shim).
 
 ## Deployment
 
-Pushes to `main` deploy automatically via GitHub Pages. No CI config.
+Pushes to `main` deploy automatically via GitHub Pages, which runs Jekyll first (legacy build, no Actions workflow). If the build fails, the previous version stays live and GitHub emails the failure; `gh api repos/vibesoftllc/vibesoftllc-website/pages/builds/latest` shows the status.
 
 ## Contact details
 

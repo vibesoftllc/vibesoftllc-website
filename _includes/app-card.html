@@ -1,0 +1,15 @@
+{%- comment -%} One card on more.html. Live: a div with a stretched name link and a badge row. In review: one link to its privacy page. {%- endcomment -%}
+{%- assign app = include.app -%}
+{%- assign link = app.link | default: app.app_store | default: app.website -%}
+{%- if app.status == "live" -%}
+        <div class="app-card reveal" style="--tint:{{ app.tint }}" data-slug="{{ app.slug }}">
+          <img class="app-icon" src="assets/{{ app.slug }}-icon.png" alt="" />
+          <div><h3><a class="card-link" href="{{ link }}">{{ app.name }}</a></h3><p>{{ app.tagline }}</p></div>
+          {% include store-links.html app=app soon_class="tag" %}
+        </div>
+{%- else -%}
+        <a class="app-card soon reveal" style="--tint:{{ app.tint }}" data-slug="{{ app.slug }}" href="{{ link }}">
+          <img class="app-icon" src="assets/{{ app.slug }}-icon.png" alt="" />
+          <div><h3>{{ app.name }}</h3><p>{{ app.tagline }}</p><span class="tag">In review</span></div>
+        </a>
+{%- endif -%}
