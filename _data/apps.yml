@@ -70,7 +70,7 @@
   status: "live"
   app_store: "https://apps.apple.com/us/app/room-by-room-home-inventory/id6801625722"
   mac: true
-  android: "soon"
+  play: "https://play.google.com/store/apps/details?id=com.vibesoftllc.roombyroom"
 
 - slug: manila
   name: "Manila"
@@ -135,7 +135,7 @@
   tagline: "A draw-and-guess party game for friends nearby."
   status: "live"
   app_store: "https://apps.apple.com/us/app/chainsketch-draw-guess/id6839616200"
-  android: "soon"
+  play: "https://play.google.com/store/apps/details?id=com.vibesoftllc.chainsketch"
   featured: 1
   description: "A draw-and-guess party game for everyone in the room. You draw a secret prompt, the next player guesses it from your drawing alone, the next draws their guess &mdash; then the whole group watches the chain unravel together. Plays over Bluetooth and Wi-Fi with no internet, no server and no account. Free to join; only the host buys it, once &mdash; no subscription."
 
