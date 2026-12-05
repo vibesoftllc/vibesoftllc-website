@@ -54,6 +54,7 @@
   tagline: "Video poker trainer for full-pay strategy."
   status: "live"
   app_store: "https://apps.apple.com/us/app/fullpay-video-poker-trainer/id6792873151"
+  android: "soon"
 
 - slug: deedbox
   name: "Deedbox"
@@ -92,7 +93,7 @@
   tagline: "A calm drag-and-drop puzzle game."
   status: "live"
   app_store: "https://apps.apple.com/us/app/dotmates/id6806671681"
-  android: "soon"
+  play: "https://play.google.com/store/apps/details?id=com.vibesoftllc.dotmates"
   featured: 4
   description: "A calm logic puzzle. Drag dots together: same-colored dots that touch bind into a cluster and move as one &mdash; but the moment a cluster forms, that color&rsquo;s loose dots freeze, so the order you bind them in is the puzzle. 150 levels, each verified solvable, with par proven by exhaustive search. No timers, no ads, and nothing collected."
 
