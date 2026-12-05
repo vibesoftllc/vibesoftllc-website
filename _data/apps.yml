@@ -144,7 +144,8 @@
   tint: "176,136,62"
   tagline: "A field advisor for metal detecting."
   link: "privacy-huntadvisor.html"
-  status: "review"
+  status: "live"
+  app_store: "https://apps.apple.com/us/app/hunt-advisor-metal-detecting/id6828216602"
 
 - slug: anchorlight
   name: "Anchorlight"
