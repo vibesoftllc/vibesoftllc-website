@@ -86,6 +86,7 @@
   tagline: "A mileage log built for tax deductions."
   status: "live"
   app_store: "https://apps.apple.com/us/app/mileclaim/id6798314526"
+  android: "soon"
 
 - slug: dotmates
   name: "Dotmates"
