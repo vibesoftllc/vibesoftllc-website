@@ -32,6 +32,7 @@
   status: "live"
   app_store: "https://apps.apple.com/us/app/nag-reminders/id6792002234"
   mac: true
+  android: "soon"
 
 - slug: deja
   name: "Deja"
@@ -145,7 +146,6 @@
   name: "Hunt Advisor"
   tint: "176,136,62"
   tagline: "A field advisor for metal detecting."
-  link: "privacy-huntadvisor.html"
   status: "live"
   app_store: "https://apps.apple.com/us/app/hunt-advisor-metal-detecting/id6828216602"
 
